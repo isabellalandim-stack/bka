@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Meu Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background: #f0f4f8; }
+    button { display: block; margin: 10px auto; padding: 10px 20px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1 id="pergunta">Carregando...</h1>
+  <div id="opcoes"></div>
+  <p id="resultado"></p>
+
+  <script>
+    const quiz = [
+      { p: "Qual é a capital do Brasil?", ops: ["São Paulo", "Brasília", "Rio de Janeiro"], certa: "Brasília" },
+      { p: "Quanto é 7 x 8?", ops: ["54", "56", "64"], certa: "56" },
+      { p: "Qual linguagem dá estilo às páginas web?", ops: ["HTML", "Python", "CSS"], certa: "CSS" }
+    ];
+
+    let atual = 0, pontos = 0;
+
+    function mostrar() {
+      if (atual >= quiz.length) {
+        document.getElementById("pergunta").innerText = `Fim! Você fez ${pontos} de ${quiz.length} pontos.`;
+        document.getElementById("opcoes").innerHTML = "";
+        return;
+      }
+      document.getElementById("pergunta").innerText = quiz[atual].p;
+      const div = document.getElementById("opcoes");
+      div.innerHTML = "";
+      quiz[atual].ops.forEach(op => {
+        const btn = document.createElement("button");
+        btn.innerText = op;
+        btn.onclick = () => {
+          if (op === quiz[atual].certa) pontos++;
+          atual++;
+          mostrar();
+        };
+        div.appendChild(btn);
+      });
+    }
+    mostrar();
+  </script>
+</body>
+</html>
